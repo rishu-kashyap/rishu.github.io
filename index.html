@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riishu-portfolio</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        height: 100%;
+    }
+
+    body {
+        background-color: rgb(2, 2, 53);
+        color: white;
+        font-family: 'Arial', sans-serif;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        height: 80px;
+        background-color: rgb(1, 1, 32);
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+    }
+
+    .left {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    nav ul li {
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    nav ul li a:hover {
+        color: rgb(0, 255, 255);
+        font-size: 1.02rem;
+    }
+
+    .firstsection {
+        display: flex;
+        justify-content: space-around;
+        margin: 80px 0;
+        margin: 130px;
+    }
+
+    .firstsection>div {
+        width: 30%;
+    }
+
+    .leftsection {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        font-size: 2.5rem;
+        /* margin: 0 0 0 20px; */
+        gap: 18px;
+        line-height: 1.2;
+    }
+
+    .leftsection .purple {
+        color: rgb(92, 27, 154);
+        font-weight: bold;
+        font-size: 3rem;
+    }
+
+    .leftsection .welcome {
+        font-size: 1.5rem;
+        color: #00ffd0;
+        margin-bottom: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .leftsection .subtitle {
+        font-size: 1.3rem;
+        color: #ccc;
+        margin-top: 10px;
+        font-weight: 400;
+        letter-spacing: 1px;
+    }
+
+    .rightsection {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .rightsection img {
+        width: 500px;
+        /* max-width: 100%;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        object-fit: cover;
+        background: #181848;
+        padding: 8px; */
+    }
+
+    #element {
+        color: rgb(170, 107, 228);
+    }
+
+    .text-gray {
+        color: #424242;
+        font-size: 1.2rem;
+        font-size: 1.1rem;
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        display: block;
+    }
+
+    .secondsection {
+        max-width: 1200px;
+        margin: 50px auto;
+        width: 100%;
+        font-size: 1.6rem;
+    }
+
+    main hr {
+        width: 90%;
+        margin: 20px auto;
+        border: 1px solid rgb(128, 104, 221);
+    }
+
+    .secondsection h1 {
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .secondsection .box {
+        width: 100%;
+        margin: 56px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 32px;
+        background: rgba(30, 30, 60, 0.7);
+        border-radius: 18px;
+        padding: 36px 24px 24px 24px;
+        box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.10);
+        position: relative;
+        overflow-x: auto;
+    }
+
+    .secondsection .box::before {
+        content: "";
+        position: absolute;
+        top: 60px;
+        left: 7%;
+        right: 7%;
+        height: 4px;
+        background: linear-gradient(90deg, #7c6ae6 0%, #00ffd0 100%);
+        z-index: 0;
+        border-radius: 2px;
+    }
+
+    .secondsection .vertical {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 19%;
+        min-width: 180px;
+        position: relative;
+        background: #232357;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.10);
+        padding: 24px 12px 18px 12px;
+        z-index: 1;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .secondsection .vertical:hover {
+        transform: translateY(-8px) scale(1.04);
+        box-shadow: 0 8px 32px 0 rgba(0, 255, 255, 0.10);
+    }
+
+    .image-top {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        border-radius: 50%;
+        background: #181848;
+        margin-bottom: 16px;
+        margin-top: -36px;
+        box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.10);
+        border: 2.5px solid #7c6ae6;
+        z-index: 2;
+        position: relative;
+    }
+
+    .vertical-title {
+        position: relative;
+        top: 0;
+        width: 100%;
+        font-size: 1.1rem;
+        margin: 12px 0 6px 0;
+        color: #00ffd0;
+        font-weight: 600;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .vertical-desc {
+        position: relative;
+        top: 0;
+        color: #ccc;
+        width: 100%;
+        font-size: 0.98rem;
+        text-align: center;
+        margin-top: 6px;
+        z-index: 2;
+    }
+
+    /* Responsive for mobile */
+    @media (max-width: 900px) {
+        .firstsection {
+            flex-direction: column;
+            margin: 40px 0 0 0;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .firstsection>div {
+            width: 100%;
+            text-align: center;
+        }
+
+        .rightsection img {
+            width: 90vw;
+            max-width: 320px;
+        }
+
+        nav ul {
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .secondsection .box {
+            flex-direction: column;
+            gap: 32px;
+            padding: 24px 8px;
+        }
+
+        .secondsection .vertical {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .secondsection .box::before {
+            display: none;
+        }
+
+        .footer {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 18px 12px;
+            gap: 18px;
+        }
+
+        .footer-links ul {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-social {
+            margin-top: 10px;
+        }
+
+        .about-section,
+        .skills-section,
+        .projects-section,
+        .certifications-section,
+        .contact-section {
+            padding: 18px 8px;
+            margin: 24px 0;
+            font-size: 1.1rem;
+        }
+
+        .projects-list {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .skills-list {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        nav {
+            flex-direction: column;
+            height: auto;
+            padding: 10px 0;
+        }
+
+        .left {
+            font-size: 1.1rem;
+        }
+
+        .firstsection {
+            margin: 24px 0 0 0;
+            gap: 18px;
+        }
+
+        .rightsection img {
+            width: 96vw;
+            max-width: 220px;
+        }
+
+        .secondsection h1 {
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            padding: 12px 4px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.1rem;
+        }
+
+        .footer-bottom {
+            font-size: 0.7rem;
+        }
+    }
+
+    footer {
+        background-color: #2d2d4c;
+        color: #5b74d1;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin-top: auto;
+    }
+
+    footer .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 23px 122px;
+    }
+
+    footer .footer-brand {
+        text-align: left;
+    }
+
+    footer .footer-tagline {
+        font-size: 0.9rem;
+        color: #ccc;
+    }
+
+    footer .footer-links {
+        display: flex;
+        gap: 20px;
+        margin: 24px 0;
+    }
+
+    footer .footer-links ul {
+        list-style: none;
+        display: flex;
+        gap: 10px;
+    }
+
+    footer .footer-links ul li {
+        margin: 0;
+    }
+
+    footer .footer-links ul li a {
+        text-decoration: none;
+        color: #5b74d1;
+        transition: color 0.3s ease;
+    }
+
+    footer .footer-links ul li a:hover {
+        color: rgb(0, 255, 255);
+    }
+
+    footer .footer-social {
+        display: flex;
+        gap: 15px;
+    }
+
+    footer .footer-social a {
+        display: inline-block;
+    }
+
+    footer .footer-social img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .footer-bottom {
+        margin-top: 20px;
+        font-size: 0.8rem;
+        text-align: center;
+        color: #ccc;
+    }
+
+    .about-section,
+    .skills-section,
+    .projects-section,
+    .certifications-section,
+    .contact-section {
+        max-width: 1200px;
+        margin: 50px auto;
+        width: 100%;
+        font-size: 1.6rem;
+    }
+
+    .about-section h2,
+    .skills-section h2,
+    .projects-section h2,
+    .certifications-section h2,
+    .contact-section h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+
+    .skills-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
+        padding: 0;
+    }
+
+    .skills-list li {
+        background-color: #3f51b5;
+        padding: 3px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .projects-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .project-card {
+        background-color: #3f51b5;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .project-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .cert-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .cert-list li {
+        background-color: #3f51b5;
+        margin: 5px 0;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+    }
+
+    .contact-form button {
+        padding: 10px;
+        background-color: #3f51b5;
+        border: none;
+        border-radius: 4px;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .contact-form button:hover {
+        background-color: rgb(0, 255, 255);
+    }
+
+    main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+</style>
+
+<body>
+    <header>
+        <nav>
+            <div class="left">Rishu-Portfolio</div>
+            <div class="left"></div>
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Skills</a></li>
+                <li><a href="">Projects</a></li>
+                <li><a href="">Contact Me</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="firstsection">
+            <div class="leftsection">
+                Hi, my name is <span class="purple">Rishu</span>
+                <div class="welcome">and I am skilled in</div>
+                <span id="element"></span>
+            </div>
+            <div class="rightsection">
+                <img src="bg.png" alt="Rishu Portfolio">
+            </div>
+        </section>
+        <hr>
+        <section class="secondsection">
+            <div class="leftsection">
+                <span class="text-gray">What I have done so far</span>
+                <h1>Learning Journey or Projects & Experience</h1>
+                <div class="box">
+                    <div class="vertical">
+                        <img class="image-top" src="html.png" alt="">
+                        <div class="vertical-title"> HTML Devloper-<br> Portfolio Website (2025)</div>
+
+                        <div class="vertical-desc">Built my personaldevloper portfolio using HTML & CSS. Implemented
+                            responsive design,timeline sections,and basic animations</div>
+                    </div>
+                    <div class="vertical">
+                        <img class="image-top" src="netflix_PNG25.png" alt="">
+                        <div class="vertical-title">Fronted Devloper-<br> Netflix Clone (2025)</div>
+
+                        <div class="vertical-desc">Cloned Netflix homepage using HTML,CSS. Practiced DOM manipulation
+                            and event handling.</div>
+                    </div>
+                    <div class="vertical">
+                        <img class="image-top" src="R.png" alt="">
+                        <div class="vertical-title">Mini Project-<br> To-Do list(2025)</div>
+
+                        <div class="vertical-desc">Created a basic To do list using HTML,CSS and JavaScript.Practiced
+                            DOM manipulation and event handling.</div>
+                    </div>
+                    <div class="vertical">
+                        <img class="image-top" src="OIP (2).webp" alt="">
+                        <div class="vertical-title">Responsive Design(2025)</div>
+
+                        <div class="vertical-desc">Completed severals projects while Learning Flexbox and Grid. Applied
+                            responsive design principles for better Ux</div>
+                    </div>
+                    <div class="vertical">
+                        <img class="image-top" src="github-6980894_1280.webp" alt="">
+                        <div class="vertical-title">Open Source Contributor-GitHub(2025)</div>
+
+                        <div class="vertical-desc">Made small UI improvements in beginner-friendly open-source projects
+                            improved my Git and Github skills</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <hr>
+        <section class="about-section" id="about">
+            <h2>About Me</h2>
+            <p>
+                Hello! I'm a second-year B.Tech student with a strong interest in web development and software
+                engineering. I enjoy building modern and responsive websites using HTML, CSS, and JavaScript.
+
+            <p style=" line-height: 1.6; margin-top: 10px;">
+                I’ve created personal projects including portfolio websites and simple clones to strengthen my frontend
+                skills. I’m currently learning open-source contribution and exploring Java and Git.
+            </p>
+            <p style="line-height: 1.6; margin-top: 10px;">
+                I’m looking forward to opportunities where I can apply my skills, grow as a developer, and contribute to
+                real-world projects.
+            </p>
+            </p>
+        </section>
+
+        <section class="skills-section" id="skills">
+            <h2>Skills</h2>
+            <ul class="skills-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript </li>
+                <li>React.js</li>
+                <li>Git & GitHub</li>
+                <!-- <li>Responsive Design</li> -->
+                <!-- <li>Video Editing</li> -->
+            </ul>
+        </section>
+
+        <section class="projects-section" id="projects">
+            <h2>Projects</h2>
+            <div class="projects-list">
+                <div class="project-card">
+                    <h3>Portfolio Website</h3>
+                    <p>A personal portfolio to showcase my skills and projects using HTML, CSS, and JavaScript.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Netflix Clone</h3>
+                    <p>Recreated the Netflix homepage UI with responsive design and interactive features.</p>
+                </div>
+                <div class="project-card">
+                    <h3>To-Do List App</h3>
+                    <p>A simple and effective to-do list app built with JavaScript for daily productivity.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="certifications-section" id="certifications">
+            <h2>Certifications</h2>
+            <ul class="cert-list">
+                <li>Ultimate Web Development Course 2025 - Build Modern Websites</li>
+            </ul>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <h2>Contact Me</h2>
+            <form class="contact-form">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div class="footer">
+            <div class="footer-brand">
+                <h3>Rishu Developer Portfolio</h3>
+                <p class="footer-tagline">Crafting code & creativity</p>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="">Home</a></li>
+                    <li><a href="">About</a></li>
+                    <li><a href="">Services</a></li>
+                    <li><a href="">Projects</a></li>
+                    <li><a href="">Contact Me</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="https://github.com/rishu-kashyap" title="GitHub"><img src="github-6980894_1280.webp"
+                        alt="GitHub"></a>
+                <a href="https://www.linkedin.com/in/rishu-kumar-711319274?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                    title="LinkedIn"><img src="linkedIn_PNG27.png" alt="LinkedIn"></a>
+                <a href="https://x.com/RishuKashya23?t=miCi0Pdx6aKqTBbLoVQo9A&s=08" title="Twitter"><img
+                        src="OIP (1).webp" alt="Twitter"></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Rishu Kumar. All rights reserved.
+        </div>
+    </footer>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        var typed = new Typed('#element', {
+            strings: ['Frontend Devloper', 'JavaScript Projects', 'Responsive Design'],
+            typeSpeed: 50,
+            showCursor: false
+
+        });
+    </script>
+</body>
+
+</html>
